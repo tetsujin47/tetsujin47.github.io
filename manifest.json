@@ -1,15 +1,20 @@
 {
   "short_name": "スマート雀",
-  "name": "スマート雀 - カメラで麻雀点数・符計算",
+  "name": "スマート雀｜麻雀の点数計算・卓上スコア・対局ノート",
   "icons": [
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "images/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#0F4C3A",
-  "background_color": "#F7F8F5"
+  "theme_color": "#0c503f",
+  "background_color": "#fcfbf6"
 }

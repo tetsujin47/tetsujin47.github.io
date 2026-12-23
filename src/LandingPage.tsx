@@ -5,6 +5,7 @@ import { ThemeProvider, createTheme } from '@mui/material/styles'
 import AppAppBar from './components/AppAppBar'
 import Welcome from './components/Welcome'
 import Features from './components/Features'
+import HowToUse from './components/HowToUse'
 import Pricing from './components/Pricing'
 import FAQ from './components/FAQ'
 import Footer from './components/Footer'
@@ -20,6 +21,7 @@ export default function LandingPage() {
       <Box component="main" sx={{ bgcolor: 'background.default' }}>
         <Welcome />
         <Features />
+        <HowToUse />
         <Pricing />
         <FAQ />
       </Box>

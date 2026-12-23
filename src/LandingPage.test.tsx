@@ -1,83 +1,105 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import LandingPage from './LandingPage'
 
 describe('LandingPage', () => {
-  test('主要な見出しとセクションが描画される', () => {
+  test('トップと3機能の画面は現行素材を表示し、各章に移動できる', () => {
     render(<LandingPage />)
-
-    const headings = screen.getAllByRole('heading', { level: 1 })
-    expect(headings).toHaveLength(1)
-    expect(headings[0]).toHaveTextContent('点数・符計算')
-
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      '麻雀の点数計算',
+    )
     expect(
-      screen.getByRole('heading', { name: 'スマート雀とは？' }),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('heading', { name: '使い方はシンプルな3ステップ' }),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('heading', { name: '料金プラン' }),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('heading', { name: 'よくある質問' }),
-    ).toBeInTheDocument()
-  })
-
-  test('3ステップビューアーでステップを切り替えられる', () => {
-    render(<LandingPage />)
-
-    const step1Tab = screen.getByRole('tab', { name: /STEP 1/ })
-    const step2Tab = screen.getByRole('tab', { name: /STEP 2/ })
-    const step3Tab = screen.getByRole('tab', { name: /STEP 3/ })
-
-    expect(step1Tab).toHaveAttribute('aria-selected', 'true')
-    expect(
-      screen.getByAltText('スマート雀のメイン画面とカメラ起動ボタン'),
-    ).toBeInTheDocument()
-
-    fireEvent.click(step2Tab)
-    expect(step2Tab).toHaveAttribute('aria-selected', 'true')
-    expect(
-      screen.getByAltText('カメラのガイド枠で麻雀牌を読み取っている画面'),
-    ).toBeInTheDocument()
-
-    fireEvent.click(step3Tab)
-    expect(step3Tab).toHaveAttribute('aria-selected', 'true')
-    expect(
-      screen.getByAltText(
-        '7700点・3飜40符と役詳細・符詳細が表示された計算結果画面',
-      ),
-    ).toBeInTheDocument()
-  })
-
-  test('FAQのアコーディオン開閉と主要外部リンクが機能する', () => {
-    render(<LandingPage />)
-
-    const secondFaqButton = screen.getByRole('button', {
-      name: 'チー・ポン・カンの設定方法が分かりません。',
-    })
-    fireEvent.click(secondFaqButton)
-    expect(
-      screen.getByText(/喰い下がりは自動で計算に含まれる仕様/),
+      screen.getByRole('heading', { name: 'スマート雀の3つの機能' }),
     ).toBeVisible()
+    for (const title of [
+      '点数計算',
+      '卓上スコア',
+      '対局ノート',
+      '料金プラン',
+      'よくある質問',
+    ]) {
+      expect(screen.getByRole('heading', { name: title })).toBeVisible()
+    }
+    const nav = screen.getByRole('navigation', { name: 'メインナビゲーション' })
+    for (const [name, heading] of [
+      ['主な機能', 'スマート雀の3つの機能'],
+      ['使い方', 'カメラで点数計算する3ステップ'],
+      ['料金プラン', '料金プラン'],
+      ['よくある質問', 'よくある質問'],
+    ]) {
+      const section = screen.getByRole('region', { name: heading })
+      expect(within(nav).getByRole('link', { name })).toHaveAttribute(
+        'href',
+        '#' + section.id,
+      )
+    }
+    for (const image of screen.getAllByRole('img')) {
+      expect(image.getAttribute('src')).toMatch(/^\/images\//)
+    }
+  })
 
-    const appStoreLinks = screen.getAllByRole('link', { name: /App Store/i })
-    expect(appStoreLinks.length).toBeGreaterThanOrEqual(2)
-    expect(appStoreLinks[0]).toHaveAttribute(
-      'href',
-      expect.stringContaining('apps.apple.com/jp/app/'),
-    )
+  test('カメラの3ステップはボタンと前後の矢印で切り替えられる', () => {
+    render(<LandingPage />)
+    const steps = screen.getAllByRole('button', { name: /STEP [123]/ })
+    expect(steps).toHaveLength(3)
+    expect(steps[0]).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByAltText(/赤い撮影ボタン/)).toBeVisible()
+    fireEvent.click(steps[1])
+    expect(steps[1]).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByAltText(/和了牌を一番右/)).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '次のステップへ' }))
+    expect(steps[2]).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText(/2飜40符、3,900点/)).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: '次のステップへ' }))
+    expect(steps[0]).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('button', { name: '前のステップへ' }))
+    expect(steps[2]).toHaveAttribute('aria-pressed', 'true')
+  })
 
-    expect(screen.getByRole('link', { name: 'お問い合わせ' })).toHaveAttribute(
-      'href',
-      expect.stringContaining('docs.google.com/forms/'),
+  test('スクリーンショットを拡大して閉じられる', async () => {
+    render(<LandingPage />)
+    fireEvent.click(
+      screen.getByRole('button', { name: '卓上スコアの画面を拡大' }),
     )
-    expect(screen.getByRole('link', { name: '利用規約' })).toHaveAttribute(
-      'href',
-      expect.stringContaining('terms_and_conditions.html'),
+    const dialog = await screen.findByRole('dialog', { name: '卓上スコア' })
+    expect(within(dialog).getByRole('img')).toHaveAttribute(
+      'src',
+      '/images/table.jpg',
     )
-    expect(
-      screen.getByRole('link', { name: 'プライバシーポリシー' }),
-    ).toHaveAttribute('href', expect.stringContaining('privacy_policy.html'))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'さらに拡大' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: '全体を表示' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: '閉じる' }))
+    expect(await screen.findByRole('heading', { level: 1 })).toBeVisible()
+  })
+
+  test('料金プランから購入の復元方法を開ける', () => {
+    render(<LandingPage />)
+    fireEvent.click(
+      screen.getByRole('link', { name: '登録・復元の方法を見る' }),
+    )
+    expect(screen.getByText(/「購入を復元する」をお試し/)).toBeVisible()
+    fireEvent.click(screen.getByText(/チー・ポン・カンの設定方法/))
+    expect(screen.getByText(/喰い下がりは自動で計算/)).toBeVisible()
+  })
+
+  test('配布先・問い合わせ・規約のリンクを維持する', () => {
+    render(<LandingPage />)
+    const links = screen.getAllByRole('link', { name: /App Store/ })
+    expect(links.length).toBeGreaterThanOrEqual(2)
+    for (const link of links)
+      expect(link).toHaveAttribute(
+        'href',
+        'https://apps.apple.com/jp/app/id1621669217',
+      )
+    for (const [name, url] of [
+      ['お問い合わせ', 'docs.google.com/forms/d/e/'],
+      ['利用規約', 'terms_and_conditions.html'],
+      ['プライバシーポリシー', 'privacy_policy.html'],
+    ]) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute(
+        'href',
+        expect.stringContaining(url),
+      )
+    }
   })
 })

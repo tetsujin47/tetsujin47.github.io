@@ -4,6 +4,15 @@ import { supportUrl } from '../site'
 
 const questions = [
   {
+    question: 'Android版はいつ使えますか？',
+    answer:
+      'Android版は現在、参加者限定でテスト中です。一般公開後、このページからGoogle Playのダウンロード画面をご案内します。',
+  },
+  {
+    question: 'iPhoneのサポート対象はどのバージョンですか？',
+    answer: 'iOS 26以降をサポートしています。',
+  },
+  {
     question: '牌は横一列に並べても読み取れますか？',
     answer:
       'はい。撮影画面で「横一列」を選び、和了牌を右端に置きます。牌をすべて同じ向きにそろえ、影や光の反射を避けて真上から撮影してください。',

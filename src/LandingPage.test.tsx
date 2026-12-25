@@ -82,6 +82,17 @@ describe('LandingPage', () => {
     expect(screen.getByText(/喰い下がりは自動で計算/)).toBeVisible()
   })
 
+  test('Android版の公開予告はリンクにせず、テスト状況とiOSのサポート対象を案内する', () => {
+    render(<LandingPage />)
+    const preview = screen.getByText('Android版')
+    expect(preview).toBeVisible()
+    expect(within(preview).getByText('Coming Soon')).toBeVisible()
+    expect(preview.closest('a,button')).toBeNull()
+    expect(screen.getByText('基本無料・iOS 26以降')).toBeVisible()
+    fireEvent.click(screen.getByText('Android版はいつ使えますか？'))
+    expect(screen.getByText(/参加者限定でテスト中/)).toBeVisible()
+  })
+
   test('配布先・問い合わせ・規約のリンクを維持する', () => {
     render(<LandingPage />)
     const links = screen.getAllByRole('link', { name: /App Store/ })

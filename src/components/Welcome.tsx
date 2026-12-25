@@ -1,3 +1,4 @@
+import AndroidRounded from '@mui/icons-material/AndroidRounded'
 import KeyboardArrowDownRounded from '@mui/icons-material/KeyboardArrowDownRounded'
 import { images, storeUrl } from '../site'
 import ScreenPreview from './ScreenPreview'
@@ -32,11 +33,18 @@ export default function Welcome() {
                 alt="App Storeからダウンロード"
               />
             </a>
+            <p className="android-preview">
+              <AndroidRounded aria-hidden="true" />
+              <span>
+                Android版
+                <strong lang="en">Coming Soon</strong>
+              </span>
+            </p>
+            <p className="availability">基本無料・iOS 26以降</p>
             <a href="#howtouse" className="guide-link">
               使い方を見る <KeyboardArrowDownRounded />
             </a>
           </div>
-          <p className="availability">基本機能は無料　｜　iOS 18.5以降</p>
         </div>
         <div className="showpiece">
           <span className="halo" aria-hidden="true" />

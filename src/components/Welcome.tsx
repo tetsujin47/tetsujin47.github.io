@@ -1,6 +1,6 @@
 import AndroidRounded from '@mui/icons-material/AndroidRounded'
 import KeyboardArrowDownRounded from '@mui/icons-material/KeyboardArrowDownRounded'
-import { images, storeUrl } from '../site'
+import { images, storeLink } from '../site'
 import ScreenPreview from './ScreenPreview'
 
 export default function Welcome() {
@@ -21,7 +21,7 @@ export default function Welcome() {
           </p>
           <div className="hero-actions">
             <a
-              href={storeUrl}
+              href={storeLink('hero')}
               target="_blank"
               rel="noopener noreferrer"
               className="badge"

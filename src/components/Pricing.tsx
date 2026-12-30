@@ -1,5 +1,5 @@
 import CheckRounded from '@mui/icons-material/CheckRounded'
-import { storeUrl } from '../site'
+import { storeLink } from '../site'
 
 export default function Pricing() {
   return (
@@ -29,7 +29,7 @@ export default function Pricing() {
                 三麻・四麻に対応
               </li>
             </ul>
-            <a href={storeUrl} target="_blank" rel="noopener noreferrer">
+            <a href={storeLink('pricing')} target="_blank" rel="noopener noreferrer">
               App Storeで無料ダウンロード
             </a>
           </article>

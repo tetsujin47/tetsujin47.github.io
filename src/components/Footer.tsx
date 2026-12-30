@@ -1,4 +1,4 @@
-import { helpBase, images, sections, storeUrl } from '../site'
+import { helpBase, images, sections, storeLink } from '../site'
 
 export default function Footer() {
   return (
@@ -15,7 +15,7 @@ export default function Footer() {
                 {title}
               </a>
             ))}
-            <a href={storeUrl} target="_blank" rel="noopener noreferrer">
+            <a href={storeLink('footer')} target="_blank" rel="noopener noreferrer">
               App Store
             </a>
           </nav>

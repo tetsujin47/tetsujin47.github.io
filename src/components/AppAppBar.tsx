@@ -4,7 +4,7 @@ import IconButton from '@mui/material/IconButton'
 import MenuRounded from '@mui/icons-material/MenuRounded'
 import CloseRounded from '@mui/icons-material/CloseRounded'
 import ArrowOutward from '@mui/icons-material/ArrowOutward'
-import { images, sections, storeUrl } from '../site'
+import { images, sections, storeLink } from '../site'
 
 export default function AppAppBar() {
   const [open, setOpen] = useState(false)
@@ -27,7 +27,7 @@ export default function AppAppBar() {
         <nav aria-label="メインナビゲーション">{links}</nav>
         <a
           className="download"
-          href={storeUrl}
+          href={storeLink('header')}
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -51,7 +51,7 @@ export default function AppAppBar() {
             <CloseRounded />
           </IconButton>
           {links}
-          <a href={storeUrl} target="_blank" rel="noopener noreferrer">
+          <a href={storeLink('menu')} target="_blank" rel="noopener noreferrer">
             App Storeで入手 <ArrowOutward fontSize="small" />
           </a>
         </nav>

@@ -98,9 +98,8 @@ describe('LandingPage', () => {
     const links = screen.getAllByRole('link', { name: /App Store/ })
     expect(links.length).toBeGreaterThanOrEqual(2)
     for (const link of links)
-      expect(link).toHaveAttribute(
-        'href',
-        'https://apps.apple.com/jp/app/id1621669217',
+      expect(link.getAttribute('href')).toMatch(
+        /^https:\/\/apps\.apple\.com\/jp\/app\/id1621669217\?pt=119457422&ct=smart-mahjong-web-(header|menu|hero|pricing|footer)&mt=8$/,
       )
     for (const [name, url] of [
       ['お問い合わせ', 'docs.google.com/forms/d/e/'],
